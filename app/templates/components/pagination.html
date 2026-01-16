@@ -1,0 +1,43 @@
+<!-- Pagination Component -->
+{% if posts.pages > 1 %}
+<nav class="flex items-center justify-center gap-2 mt-12">
+    {% if posts.has_prev %}
+    <a href="{{ url_for(request.endpoint, page=posts.prev_num, **request.args) }}"
+        class="flex items-center gap-2 px-4 py-2 border border-neutral-700 hover:border-white text-neutral-400 hover:text-white transition-colors font-mono text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        PREV
+    </a>
+    {% endif %}
+
+    <div class="flex items-center gap-1">
+        {% for page_num in posts.iter_pages(left_edge=1, left_current=1, right_current=2, right_edge=1) %}
+        {% if page_num %}
+        {% if page_num == posts.page %}
+        <span class="w-10 h-10 flex items-center justify-center bg-white text-black font-bold font-mono">
+            {{ page_num }}
+        </span>
+        {% else %}
+        <a href="{{ url_for(request.endpoint, page=page_num, **request.args) }}"
+            class="w-10 h-10 flex items-center justify-center border border-neutral-700 hover:border-white text-neutral-400 hover:text-white transition-colors font-mono">
+            {{ page_num }}
+        </a>
+        {% endif %}
+        {% else %}
+        <span class="w-10 h-10 flex items-center justify-center text-neutral-600 font-mono">...</span>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    {% if posts.has_next %}
+    <a href="{{ url_for(request.endpoint, page=posts.next_num, **request.args) }}"
+        class="flex items-center gap-2 px-4 py-2 border border-neutral-700 hover:border-white text-neutral-400 hover:text-white transition-colors font-mono text-sm">
+        NEXT
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+    </a>
+    {% endif %}
+</nav>
+{% endif %}
